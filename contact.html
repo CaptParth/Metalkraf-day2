@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — MetalKraft</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="loader">
+      <h3>Metal</h3>
+      <h3 class="accent">Kraft</h3>
+    </div>
+    <div class="bg-noise"></div>
+    <header class="site-header">
+      <div class="container flex between center padding">
+        <a href="index.html" class="brand">
+          <img src="./metal craft logo.png" alt="" class="logo-img" />
+          <span>METAL<span class="accent">KRAFT</span></span></a
+        >
+        <nav class="nav"></nav>
+        <button class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="mobile-nav">
+        <a href="services.html">Services</a>
+        <a href="our-work.html">Our Work</a>
+        <a class="active" href="contact.html">Contact</a>
+      </div>
+      <div class="scrollbar" id="scrollbar"></div>
+    </header>
+
+    <main data-scroll-container>
+      <section class="banner section">
+        <div class="container">
+          <h1>Contact</h1>
+          <p class="muted">
+            Tell us what you need. We'll visit your site and quote precisely.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container grid2">
+          <aside class="card reveal">
+            <h3>Reach us</h3>
+            <ul class="contact-list">
+              <li>📞 +91 993-538-0579</li>
+              <li>✉️ info@metalkraft.co.in</li>
+              <li>📍 Dombivli, Maharashtra 421201</li>
+            </ul>
+            <div class="map">
+              <iframe
+                title="map"
+                src="https://www.google.com/maps?q=Dombivli,Maharashtra&output=embed"
+              ></iframe>
+            </div>
+          </aside>
+
+          <!-- Contact Form -->
+          <form class="card form reveal" id="contactForm">
+            <div class="grid2 gap">
+              <input class="input" id="name" placeholder="Name" required />
+              <input class="input" id="phone" placeholder="Phone" required />
+            </div>
+            <input class="input" id="email" placeholder="Email (optional)" />
+            <select class="input" id="service">
+              <option>Service needed</option>
+              <option>Window & Balcony Grills</option>
+              <option>Roller Shutters</option>
+              <option>Gates & Railings</option>
+            </select>
+            <input
+              class="input"
+              id="size"
+              placeholder="Approx. width × height (ft)"
+            />
+            <textarea
+              class="input"
+              id="message"
+              placeholder="Tell us about your site, finish preference, timeline…"
+              rows="6"
+            ></textarea>
+            <button class="btn" type="submit">Send request</button>
+            <p class="tiny muted">
+              By submitting, you agree to be contacted about your request.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container tiny muted center">
+          © <span id="year"></span> MetalKraft
+        </div>
+      </footer>
+    </main>
+
+    <!-- Firebase -->
+    <script type="module">
+      // Import Firebase SDK
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+      import {
+        getDatabase,
+        ref,
+        push,
+      } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+      // Your Firebase config
+      const firebaseConfig = {
+        apiKey: "AIzaSyCeAfqb8XLPNQaHvkFVZYbJSkULxz9M5f4",
+        authDomain: "metalkraft-demo.firebaseapp.com",
+        projectId: "metalkraft-demo",
+        storageBucket: "metalkraft-demo.firebasestorage.app",
+        messagingSenderId: "654686367358",
+        appId: "1:654686367358:web:a5a82454b2943bd0a7722f",
+        measurementId: "G-LDCTZKVLJ0",
+      };
+
+      // Init Firebase
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      // Handle form submit
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const data = {
+          name: document.getElementById("name").value,
+          phone: document.getElementById("phone").value,
+          email: document.getElementById("email").value,
+          service: document.getElementById("service").value,
+          size: document.getElementById("size").value,
+          message: document.getElementById("message").value,
+          timestamp: new Date().toISOString(),
+        };
+
+        push(ref(db, "contacts"), data)
+          .then(() => {
+            alert("✅ Your request has been sent! We will contact you soon.");
+            document.getElementById("contactForm").reset();
+          })
+          .catch((error) => {
+            alert("❌ Error sending request: " + error.message);
+          });
+      });
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
